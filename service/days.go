@@ -105,10 +105,10 @@ func (ac *applyCtx) dayClose(ctx context.Context) error {
 		f := m.F
 		var date string
 		d0, err := load[gen.BusinessDay](ctx, ac.tx, repository.KindBusinessDay, fstr(f, "business_day_id"))
-		switch {
-		case err == nil:
+		switch err {
+		case nil:
 			date = d0.BusinessDate.String()
-		case err == repository.ErrNotFound:
+		case repository.ErrNotFound:
 			// the day row has not arrived; the z number carries the date: Z/<date>/<device>
 			if parts := strings.Split(fstr(f, "z_number"), "/"); len(parts) >= 2 {
 				date = parts[1]

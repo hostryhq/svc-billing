@@ -126,8 +126,7 @@ func TestPublicationNeedsAGrantForTheSubjectAndTheLeadTime(t *testing.T) {
 	_, err = svc.PublishTaxRuleSet(ctx, m.Id, good)
 	wantCode(t, err, "not_signed")
 	m2 := signed(t, f, svc, "2026-12-20")
-	var c2 auth.GrantClaims
-	c2 = grants.Claims("0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a66", approver, service.PublishSubjectHash(m2.Id, *m2.ContentHash, "2026-12-20"))
+	c2 := grants.Claims("0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a66", approver, service.PublishSubjectHash(m2.Id, *m2.ContentHash, "2026-12-20"))
 	c2.JTI = jtiOf(t, good)
 	_, err = svc.PublishTaxRuleSet(ctx, m2.Id, grants.Mint(c2))
 	wantCode(t, err, auth.CodeGrantUsed)

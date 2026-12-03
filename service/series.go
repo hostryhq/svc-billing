@@ -34,10 +34,6 @@ type SeriesIssued struct {
 	Reconciled bool `json:"reconciled,omitempty"`
 }
 
-func issuedDoc(si SeriesIssued) repository.Doc {
-	return repository.Doc{Kind: KindSeriesIssued, ID: si.SeriesID, Outlet: si.OutletID, K1: seriesRef(si.RegistrationID, si.Code)}
-}
-
 func seriesRef(reg, code string) string { return reg + "|" + code }
 
 // RecordSeriesIssued registers a series tenancy issued (tenancy.series.issued). It is order-free with the closed event

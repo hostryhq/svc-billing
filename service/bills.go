@@ -454,7 +454,7 @@ func (ac *applyCtx) refundedFor(ctx context.Context, billID string) (int64, stri
 	var lastAt time.Time
 	for _, r := range rs {
 		n += r.Amount.AmountPaise
-		if last == "" || r.RefundedAt.Time.After(lastAt) {
+		if last == "" || r.RefundedAt.After(lastAt) {
 			last, lastAt = r.Id, r.RefundedAt.Time
 		}
 	}

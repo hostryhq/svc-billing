@@ -102,7 +102,7 @@ func (ac *applyCtx) shiftKey(ctx context.Context, member, date string, at time.T
 		return "", err
 	}
 	for _, sh := range shifts {
-		if sh.MemberId == member && !sh.OpenedAt.Time.After(at) && (sh.ClosedAt == nil || !at.After(sh.ClosedAt.Time)) {
+		if sh.MemberId == member && !sh.OpenedAt.After(at) && (sh.ClosedAt == nil || !at.After(sh.ClosedAt.Time)) {
 			return "shift:" + sh.Id, nil
 		}
 	}

@@ -10,8 +10,6 @@ import (
 // P2-H2: detectors for the re-bill and comp allowances (Phase 1 security ruling 8). The device checks first; these fire
 // when a modified client skips the check.
 
-const rebillGroup = "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f9d01"
-
 func rebillID(n int) string { return fmt.Sprintf("0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f9e%02d", n) }
 
 // rebillOp is one bill.rebill op: a full credit note of orig plus one replacement bill whose CGST is cgst each (1200 keeps
