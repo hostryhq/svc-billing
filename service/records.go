@@ -196,13 +196,13 @@ func loadAll[T any](ctx context.Context, tx repository.Tx, q repository.Query) (
 func modify[T any](ctx context.Context, tx repository.Tx, base repository.Doc, fn func(*T)) error {
 	var v T
 	d, err := tx.GetDoc(ctx, base.Kind, base.ID)
-	switch {
-	case err == nil:
+	switch err {
+	case nil:
 		if v, err = unmarshalDoc[T](d); err != nil {
 			return err
 		}
 		base = d
-	case err == repository.ErrNotFound:
+	case repository.ErrNotFound:
 	default:
 		return err
 	}

@@ -251,13 +251,6 @@ func (s *Service) GetSeriesLastSeen(ctx context.Context, seriesID string) (gen.S
 	})
 }
 
-func notFoundOr(err error) error {
-	if err != nil {
-		return err
-	}
-	return notFound()
-}
-
 // ---- exceptions ----
 
 func (s *Service) ListExceptions(ctx context.Context, outlet, status, kind, after string, limit int) (Page[gen.Exception], error) {

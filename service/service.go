@@ -217,7 +217,7 @@ func (s *Service) Scope(ctx context.Context, permission, selected string) ([]str
 		return nil, err
 	}
 	if selected != "" {
-		if _, err := ids.Parse(selected); err != nil || !(sc.All() || sc.Contains(selected)) {
+		if _, err := ids.Parse(selected); err != nil || (!sc.All() && !sc.Contains(selected)) {
 			return nil, notFound()
 		}
 		return []string{selected}, nil
